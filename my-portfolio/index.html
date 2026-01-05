@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Visual Portfolio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="video-container">
+            <video autoplay muted loop playsinline poster="">
+                <source src="videos/video1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-text">
+            <h1>Visual Stories</h1>
+            <p>Design & Motion Director</p>
+        </div>
+        <div class="scroll-indicator">Scroll to Explore</div>
+    </header>
+
+    <section class="gallery">
+        
+        <div class="project-item">
+            <div class="project-video">
+                <video muted loop playsinline>
+                    <source src="videos/video2.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="project-info">
+                <h2>01. Neon City</h2>
+                <span>Art Direction</span>
+            </div>
+        </div>
+
+        <div class="project-item">
+            <div class="project-video">
+                <video muted loop playsinline>
+                    <source src="videos/video3.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="project-info">
+                <h2>02. Abstract Flow</h2>
+                <span>Motion Design</span>
+            </div>
+        </div>
+
+        </section>
+
+    <footer class="footer">
+        <p>© 2024 PORTFOLIO. SHANGHAI.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script>
+        // 开启平滑滚动
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        })
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf);
+
+        // 简单的交互：鼠标滑过视频自动播放
+        const videos = document.querySelectorAll('.project-video video');
+        videos.forEach(video => {
+            video.parentElement.addEventListener('mouseenter', () => video.play());
+            video.parentElement.addEventListener('mouseleave', () => video.pause());
+        });
+    </script>
+</body>
+</html>
